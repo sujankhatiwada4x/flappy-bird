@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird - Hand Tracking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="game-info">
+            <h1>Flappy Bird - Hand Tracking</h1>
+            <p>Close your hand into a fist to make the bird fly!</p>
+            <div class="status">
+                <span id="camera-status">Camera: Loading...</span>
+                <span id="hand-status">Hand: Not detected</span>
+            </div>
+            <div class="score-container">
+                <div>Score: <span id="score">0</span></div>
+                <div>High Score: <span id="highScore">0</span></div>
+            </div>
+        </div>
+        
+        <div class="game-wrapper">
+            <canvas id="gameCanvas"></canvas>
+            <video id="webcam" autoplay playsinline></video>
+            <canvas id="handCanvas"></canvas>
+            
+            <div id="startScreen" class="overlay">
+                <h2>Ready to Play?</h2>
+                <p>Position your hand in front of the camera</p>
+                <p>Close your hand (make a fist) to make the bird jump!</p>
+                <button id="startButton">Start Game</button>
+            </div>
+            
+            <div id="gameOverScreen" class="overlay hidden">
+                <h2>Game Over!</h2>
+                <p>Final Score: <span id="finalScore">0</span></p>
+                <button id="restartButton">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
